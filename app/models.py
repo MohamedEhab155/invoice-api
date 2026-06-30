@@ -23,16 +23,34 @@ class InvoiceLine(BaseModel):
     quantity_invoiced:        Optional[float] = None
     unit_price:               Optional[float] = None
 
+#______UPDATE______________________________________________________________________________________________________
+class InvoiceHeaderUpdate(BaseModel):
+    invoice_num:           Optional[str]   = None
+    invoice_amount:        Optional[float] = None
+    invoice_date:          Optional[date]  = None
+    source:                Optional[str]   = None
+    invoice_currency_code: Optional[str]   = None
+ 
+ 
+class InvoiceLineUpdate(BaseModel):
+    line_number: int
 
+    line_type_lookup_code: Optional[str] = None
+    amount: Optional[float] = None
+    accounting_date: Optional[date] = None
+    description: Optional[str] = None
+    quantity_invoiced: Optional[float] = None
+    unit_price: Optional[float] = None
+ 
 # ── Response wrappers ─────────────────────────────────────────
 class InvoiceHeaderResponse(InvoiceHeader):
     invoice_uuid: str
-
-
+ 
+ 
 class InvoiceLineResponse(InvoiceLine):
     invoice_uuid: str
-
-
+ 
+ 
 class InvoiceDetailResponse(BaseModel):
     header: InvoiceHeaderResponse
     lines:  list[InvoiceLineResponse]
